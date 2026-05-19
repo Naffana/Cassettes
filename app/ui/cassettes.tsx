@@ -69,7 +69,7 @@ export default function Cassettes({sizes, type}:{sizes:number[], type:CassetteKi
                                 <input className="border-2 text-2xl border-gray-300 rounded-lg"
                                  type="number"
                                  id="thinRoundB"
-                                 step="0.1" 
+                                 step="0.01" 
                                  min="0" 
                                  placeholder="10.5"
                                  onChange={(e) =>
@@ -80,7 +80,7 @@ export default function Cassettes({sizes, type}:{sizes:number[], type:CassetteKi
                                 <label>Параметр H (мм):</label>
                                 <input className="border-2 border-gray-300 rounded-lg text-2xl"
                                  type="number" id="thinRoundH" 
-                                 step="0.1" 
+                                 step="0.01" 
                                  min="0" 
                                  placeholder="12.3"
                                  onChange={(e) =>
@@ -121,8 +121,9 @@ export default function Cassettes({sizes, type}:{sizes:number[], type:CassetteKi
                     <p className="font-medium mb-2">
                         Найдено кассет: {match.cassettes.length}
                     </p>
-                    <div className="grid text-center grid-cols-4 gap-44 font-semibold text-gray-700 border-b border-gray-200 pb-1 mb-1">
+                    <div className="grid text-center grid-cols-5  gap-28 font-semibold text-gray-700 border-b border-gray-200 pb-1 mb-1">
                         <span>Название</span>
+                        <span>Размер</span>
                         <span>Заборка</span>
                         <span>Пресс</span>
                         <span>Распорка</span>
@@ -134,6 +135,7 @@ export default function Cassettes({sizes, type}:{sizes:number[], type:CassetteKi
                             className="border border-gray-200 rounded-md px-2 py-1 flex justify-between"
                         >
                             <span>{c.name}</span>
+                            <span>{c.sizeY}</span>
                             <span>{c.fence}</span>
                             <span>{c.press}</span>
                             <span>{c.strut}</span>

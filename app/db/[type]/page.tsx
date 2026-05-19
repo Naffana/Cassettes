@@ -1,11 +1,12 @@
 
 import { fetchCassettes } from "@/app/lib/data";
 import CassettsTable from "../../ui/table";
-import { linksDB } from "@/app/lib/definitions";
+import { CassetteKind, linksDB } from "@/app/lib/definitions";
 import { ImportTxtButton } from "@/app/ui/importButton";
+import { ExportCassettesButton } from "@/app/ui/export";
 
 
-export default async function Page(props:{params: Promise<{type: string}>})
+export default async function Page(props:{params: Promise<{type: CassetteKind}>})
 { 
   const params = await props.params;
   const currentLink = linksDB.find((link)=>link.href === `/db/${params.type}`)!;
@@ -16,8 +17,11 @@ export default async function Page(props:{params: Promise<{type: string}>})
          <CassettsTable 
          title={currentLink.name}
          rows={cassettes}
-         /> 
+         />
+         <div className="flex flex-row justify-between">
+         <ExportCassettesButton type = {params.type}/>
          <ImportTxtButton cassetteType={params.type} label="Импорт из файла" className="flex flex-col justify-start items-end my-2"/>
+         </div>
         </div>
   );
 }

@@ -82,6 +82,7 @@ export async function findCassetteWithSize(type:CassetteKind, sizeY:number, Xmin
           Select
            Cassettes.id,
            Cassettes.name,
+           Cassettes.sizeY,
            Cassettes.fence, 
            Cassettes.press, 
            Cassettes.strut 
@@ -109,6 +110,7 @@ export async function findCassetteWithoutSize(type:CassetteKind, Xmin:number, Xm
           Select
            Cassettes.id,
            Cassettes.name,
+           Cassettes.sizeY,
            Cassettes.fence, 
            Cassettes.press, 
            Cassettes.strut 
